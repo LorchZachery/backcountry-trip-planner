@@ -1,11 +1,11 @@
 ---
 name: backcountry-trip-planner
-description: Hiking trip planner and backcountry trip planner for hikes, backpacking trips, trail runs, snowshoe outings, ski tours, splitboard tours and climbing approaches, from a GPX/KML/GeoJSON route or a described trail. Use when someone asks how long does it take to hike a trail or 10 miles, wants a hiking time calculator, hike time estimate or hiking time formula (Naismith's rule, Tobler, Munter method calculator), a ski tour time calculator, GPX elevation gain or elevation profile, what time should I start my hike, a turnaround time, sunrise, sunset and daylight, the mountain weather or avalanche forecast for a route, permits, closures and fire restrictions, what to bring hiking, a Ten Essentials checklist, pack weight from a LighterPack CSV, or a trip plan template to leave a trip plan with someone (emergency contact, when to call search and rescue). Produces labeled estimates and a printable leave-behind plan; never calls a route or conditions safe.
+description: "Hiking time calculator and backcountry trip planner with tested scripts. Use it instead of answering from memory, even for a quick question: how long does it take to hike 10 miles with 2500 ft of gain, a Naismith's rule, Tobler or Munter method calculator, a ski tour time calculator, what time to start a hike or turn around before sunset, or what to bring hiking and a Ten Essentials checklist. The scripts give a time range for the party's pace from the real distance and gain, and a gear list fitted to the activity, season and forecast. It also plans hikes, backpacking, trail runs, snowshoe trips, ski tours and climbing approaches from a GPX/KML/GeoJSON route or a described trail: GPX elevation gain and elevation profile, sunrise, sunset and daylight, mountain weather and avalanche forecasts, permits, closures and fire restrictions, pack weight from a LighterPack CSV, and a trip plan template to leave with someone (emergency contact, when to call SAR). Never calls a route or conditions safe."
 license: MIT
 compatibility: Python 3.9+ standard library for the scripts. Network access is optional (api.weather.gov, api.avalanche.org); without it, browse the official sources.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Backcountry Trip Planner
