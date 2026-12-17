@@ -102,9 +102,17 @@ def summarize(feature, product=None, now=None):
         out["problems"] = [{"name": pr.get("name"), "likelihood": pr.get("likelihood"),
                             "size": "-".join(str(s) for s in pr.get("size") or [])}
                            for pr in sorted(product.get("forecast_avalanche_problems") or [], key=lambda x: x.get("rank") or 99)]
+        areas = sorted({z.get("name") for z in product.get("forecast_zone") or [] if z.get("name")})
+        generic = not out["zone"] or out["zone"].lower().endswith(" zone")
+        if len(areas) > 1:  # e.g. CAIC: one forecast covers a region made of several named ranges
+            out["zone"] = "%s forecast region covering %s" % (out["center_id"] or "Center", ", ".join(areas))
+        elif areas and generic:
+            out["zone"] = areas[0]
         bottom = re.sub(r"<[^>]+>", " ", product.get("bottom_line") or "")
         out["bottom_line"] = re.sub(r"\s+", " ", html.unescape(bottom)).strip()
     else:
+        if not out["zone"] or out["zone"].lower().endswith(" zone"):
+            out["zone"] = "%s forecast zone (name not given; see the link)" % (out["center_id"] or "unnamed")
         out["warnings"].append("The detailed forecast (danger by elevation, avalanche problems, bottom line) was NOT "
                                "loaded: read it at %s." % p.get("link"))
     return out
