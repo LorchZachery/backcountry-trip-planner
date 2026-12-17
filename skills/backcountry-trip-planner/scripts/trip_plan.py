@@ -58,8 +58,17 @@ def lookup(plan, path):
     return v if v not in ("", [], {}) else None
 
 
+def _named(p):
+    return str((p.get("name") if isinstance(p, dict) else p) or "").strip() != ""
+
+
 def missing(plan):
-    return [k for k in REQUIRED if lookup(plan, k) is None]
+    gaps = [k for k in REQUIRED if lookup(plan, k) is None]
+    people = plan.get("party")
+    people = people if isinstance(people, list) else [people] if people else []
+    if "party" not in gaps and not any(_named(p) for p in people):
+        gaps.insert(REQUIRED.index("party"), "party")
+    return gaps
 
 
 def model(plan, blank=False):
@@ -79,7 +88,8 @@ def model(plan, blank=False):
             elif not people:
                 rows = [["MISSING"] + ["-"] * (n - 1)]
             else:
-                rows = [[str(p[k]) if p.get(k) not in (None, "") else "-" for k, _ in PARTY_COLS] for p in people]
+                rows = [[str(p[k]) if str(p.get(k) or "").strip() else ("MISSING" if k == "name" else "-")
+                         for k, _ in PARTY_COLS] for p in people]
             out.append((title, [label for _, label in PARTY_COLS], rows))
         else:
             out.append((title, None, [[label, val(path, lookup(plan, path))] for label, path in spec]))
