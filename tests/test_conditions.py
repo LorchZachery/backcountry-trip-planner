@@ -112,6 +112,17 @@ class Avalanche(unittest.TestCase):
         s = avalanche.summarize(self.features[0], None, dt.datetime(2026, 12, 17, 18, tzinfo=dt.timezone.utc))
         self.assertIn("NOT loaded", " ".join(s["warnings"]))
 
+
+    def test_region_names_replace_generic_zone_name(self):
+        now = dt.datetime(2026, 12, 17, 18, tzinfo=dt.timezone.utc)
+        feature = {"id": 2755, "properties": {"name": "CAIC zone", "center_id": "CAIC", "danger_level": 2}}
+        product = {"forecast_zone": [{"id": 2755, "name": "Mosquito Range"}, {"id": 2756, "name": "Front Range"},
+                                     {"id": 2757, "name": "Front Range"}]}
+        s = avalanche.summarize(feature, product, now)
+        self.assertEqual(s["zone"], "CAIC forecast region covering Front Range, Mosquito Range")
+        one = avalanche.summarize(feature, {"forecast_zone": [{"id": 2755, "name": "Front Range"}]}, now)
+        self.assertEqual(one["zone"], "Front Range")
+        self.assertIn("name not given", avalanche.summarize(feature, None, now)["zone"])
     def test_offline_exits_2(self):
         with mock.patch.object(avalanche, "get_json", side_effect=avalanche.Unavailable("offline")):
             buf = io.StringIO()
