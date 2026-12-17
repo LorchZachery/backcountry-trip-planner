@@ -1,0 +1,147 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 1,
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -110.0,
+       40.0
+      ],
+      [
+       -109.0,
+       40.0
+      ],
+      [
+       -109.0,
+       41.0
+      ],
+      [
+       -110.0,
+       41.0
+      ],
+      [
+       -110.0,
+       40.0
+      ]
+     ],
+     [
+      [
+       -109.6,
+       40.4
+      ],
+      [
+       -109.4,
+       40.4
+      ],
+      [
+       -109.4,
+       40.6
+      ],
+      [
+       -109.6,
+       40.6
+      ],
+      [
+       -109.6,
+       40.4
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Square Zone",
+    "center": "Test Avalanche Center",
+    "center_id": "TAC",
+    "state": "UT",
+    "off_season": false,
+    "danger": "considerable",
+    "danger_level": 3,
+    "travel_advice": "Test advice.",
+    "link": "https://example.org/forecast",
+    "start_date": "2026-12-17T13:00:00",
+    "end_date": "2026-12-18T13:00:00",
+    "warning": {
+     "product": null
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 2,
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -108.0,
+        40.0
+       ],
+       [
+        -107.5,
+        40.0
+       ],
+       [
+        -107.5,
+        40.5
+       ],
+       [
+        -108.0,
+        40.5
+       ],
+       [
+        -108.0,
+        40.0
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -107.0,
+        40.0
+       ],
+       [
+        -106.5,
+        40.0
+       ],
+       [
+        -106.5,
+        40.5
+       ],
+       [
+        -107.0,
+        40.5
+       ],
+       [
+        -107.0,
+        40.0
+       ]
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Split Zone",
+    "center": "Test Avalanche Center",
+    "center_id": "TAC",
+    "state": "UT",
+    "off_season": false,
+    "danger": "no rating",
+    "danger_level": -1,
+    "travel_advice": "Test advice.",
+    "link": "https://example.org/forecast",
+    "start_date": "2026-12-17T13:00:00",
+    "end_date": "2026-12-10T13:00:00",
+    "warning": {
+     "product": null
+    }
+   }
+  }
+ ]
+}

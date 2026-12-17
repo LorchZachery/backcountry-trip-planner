@@ -1,0 +1,54 @@
+{
+  "trip_name": "Example: Lake and summit day hike (out-and-back)",
+  "dates": "Saturday 2026-07-18",
+  "activity": "Day hike, on trail, scramble to summit",
+  "prepared": "2026-07-16 20:00",
+  "party": [
+    {"name": "Hiker A", "age": 34, "phone": "555-0100", "experience": "10+ years hiking, WFA", "medical": "Bee sting allergy, carries EpiPen (top lid pocket)", "clothing": "Red rain jacket, black pack"},
+    {"name": "Hiker B", "age": 29, "phone": "555-0101", "experience": "2 years hiking", "medical": "None known", "clothing": "Blue jacket, green pack"}
+  ],
+  "vehicle": {"description": "Gray 2018 station wagon", "plate": "ABC1234 (WA)", "parked_at": "Upper trailhead lot"},
+  "trailhead": {"name": "Example Creek Trailhead", "coordinates": "46.00000, -121.50000", "alternate_exit": "None planned; same trailhead out"},
+  "route": {
+    "summary": "Example Creek Trail to Example Lake (km 2.5), then the summit trail to Example Peak (km 5.0), back the same way",
+    "stats": "10.0 km (6.2 mi) round trip, about 600 m (1,960 ft) gain",
+    "map_link": "Track file shared by email (summit.gpx)",
+    "itinerary": "Day trip, no camp",
+    "bailout": "Turn around at Example Lake if weather turns; trail is the only way out"
+  },
+  "schedule": {
+    "start": "06:30",
+    "turnaround": "11:00 at the latest, wherever we are (afternoon thunderstorm risk)",
+    "expected_back": "about 09:40-11:00 (estimate)",
+    "sunset": "20:51",
+    "call_if_not_back_by": "18:00 on Saturday 2026-07-18 (we will message as soon as we have signal)"
+  },
+  "communication": {
+    "satellite": "Satellite messenger carried by Hiker A; SOS goes to the device's emergency response center",
+    "tracking_link": "Map share link sent by text before we leave",
+    "plb": "None",
+    "cell_coverage": "Spotty at the trailhead, none above the lake",
+    "check_in": "Text at the car before starting and when back at the car"
+  },
+  "emergency": {
+    "call_first": "911 and ask for the county sheriff / search and rescue (Example County)",
+    "sheriff": "Example County Sheriff non-emergency: look up and write the number here",
+    "land_agency": "Example Ranger District office: look up and write the number here",
+    "hospital": "Example Valley Hospital ER (24/7), about 45 min drive from the trailhead",
+    "notes": "Tell them: party names, route above, vehicle and plate, last check-in time, and the share link"
+  },
+  "gear": {
+    "shelter": "Orange emergency bivy (each person), no tent",
+    "emergency": "Ten Essentials, headlamps, first-aid kit, water filter",
+    "food_water": "1 day plus extra snacks; 2 L each plus filter",
+    "notes": ""
+  },
+  "conditions": {
+    "checked_at": "2026-07-16 19:30",
+    "weather": "NWS: sunny, high 78 F at the trailhead; 20% thunder chance after 13:00",
+    "avalanche": "Not applicable (summer, snow-free route)",
+    "permits": "Day-use permit not required; parking pass required; no fire restrictions in effect for day use",
+    "sources": ["api.weather.gov point forecast", "land agency alerts page", "recent trip reports"]
+  },
+  "notes": "If you cannot reach us, do not drive to the trailhead yourself: call the number above."
+}

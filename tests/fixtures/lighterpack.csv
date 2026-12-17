@@ -1,0 +1,9 @@
+Item Name,Category,desc,qty,weight,unit,url,price,worn,consumable
+Tent,Shelter,"2-person, trekking pole",1,1,kilogram,,0,,
+Sleeping bag,Sleep,,1,600,gram,,0,,
+Stakes,Shelter,,6,10,gram,,0,,
+Rain jacket,Clothing,,1,8,ounce,,0,,
+Trail runners,Clothing,,1,1.5,pound,,0,Worn,
+Food,Consumables,,2,500,gram,,0,,Consumable
+Water,Consumables,,2,1,kilogram,,0,,Consumable
+Mystery item,Other,,1,abc,gram,,0,,

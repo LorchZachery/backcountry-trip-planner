@@ -1,0 +1,33 @@
+{
+ "published_time": "2026-12-17T13:00:00+00:00",
+ "expires_time": "2026-12-18T13:00:00+00:00",
+ "bottom_line": "<p>Watch for <strong>wind slabs</strong> &amp; cornices.</p>",
+ "danger": [
+  {
+   "lower": 1,
+   "middle": 2,
+   "upper": 3,
+   "valid_day": "current"
+  }
+ ],
+ "forecast_avalanche_problems": [
+  {
+   "rank": 2,
+   "name": "Persistent Slab",
+   "likelihood": "possible",
+   "size": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "rank": 1,
+   "name": "Wind Slab",
+   "likelihood": "likely",
+   "size": [
+    "1",
+    "2"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "backcountry-trip-planner",
+  "version": "1.0.0",
+  "description": "Plan a hike, backpacking trip, trail run, snowshoe or ski tour from a GPX/KML/GeoJSON route or a described trail: hiking time calculator (Naismith, Tobler, Munter), GPX elevation gain, sunrise/sunset and turnaround time, NWS weather, avalanche forecast, permits and closures to check, gear checklist, and a printable trip plan to leave with an emergency contact.",
+  "author": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "homepage": "https://github.com/LorchZachery/backcountry-trip-planner",
+  "repository": "https://github.com/LorchZachery/backcountry-trip-planner",
+  "license": "MIT",
+  "keywords": [
+    "hiking time calculator",
+    "hike time calculator",
+    "how long does it take to hike",
+    "hiking time formula",
+    "trail time calculator",
+    "backpacking time calculator",
+    "naismith's rule calculator",
+    "munter method calculator",
+    "ski tour time calculator",
+    "gpx elevation gain",
+    "gpx elevation profile",
+    "turnaround time hiking",
+    "hiking trip planner",
+    "backpacking trip planner",
+    "backcountry trip planner",
+    "hiking trip plan template",
+    "leave a trip plan",
+    "ten essentials checklist",
+    "what to bring hiking",
+    "avalanche forecast",
+    "lighterpack"
+  ]
+}

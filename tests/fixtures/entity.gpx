@@ -1,0 +1,3 @@
+<?xml version="1.0"?>
+<!DOCTYPE gpx [<!ENTITY n "Summit">]>
+<gpx xmlns="http://www.topografix.com/GPX/1/1"><wpt lat="46" lon="-121.5"><name>&n;</name></wpt><trk><trkseg><trkpt lat="46" lon="-121.5"/><trkpt lat="46.01" lon="-121.5"/></trkseg></trk></gpx>

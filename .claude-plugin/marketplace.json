@@ -1,0 +1,17 @@
+{
+  "name": "backcountry-trip-planner",
+  "owner": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "metadata": {
+    "description": "Backcountry trip planner skill: hiking time calculator, GPX elevation gain, turnaround time, weather and avalanche checks, and a leave-behind trip plan."
+  },
+  "plugins": [
+    {
+      "name": "backcountry-trip-planner",
+      "source": "./",
+      "description": "Plan hikes, backpacking trips, trail runs and ski tours: moving-time estimates, daylight and turnaround time, weather, avalanche, permits, gear and a printable leave-behind trip plan."
+    }
+  ]
+}
