@@ -2,6 +2,8 @@
 
 An open-source **AI agent skill** that plans hikes, backpacking trips, trail runs, snowshoe outings, ski tours, splitboard tours and climbing approaches. Give your AI assistant a GPX, KML or GeoJSON route (or just a trail name and trailhead), a date and your party, and it works out how long the trip will take, when to start, when to turn around, what the weather and avalanche forecasts say, what to check for permits and closures, what to bring, and a printable trip plan to leave with someone at home.
 
+**[Hiking time calculator guide and FAQ on lorchlabs.com](https://lorchlabs.com/skills/backcountry-trip-planner)**
+
 Works with **Claude Code, Claude.ai, ChatGPT, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI** and any agent that supports the open [Agent Skills](https://agentskills.io) format. The scripts are plain Python 3 with no dependencies.
 
 ## Questions it answers
