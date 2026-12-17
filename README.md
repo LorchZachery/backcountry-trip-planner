@@ -150,4 +150,6 @@ This skill helps you plan; it does not make decisions for you and it never calls
 
 [MIT](LICENSE)
 
+More free skills from Lorch Labs: [App store age verification (Texas SB 2420, California AB 1043)](https://github.com/LorchZachery/app-store-age-verification) · [App business review (legal review and launch checklist)](https://github.com/LorchZachery/app-business-review)
+
 <sub>Made by Lorch Labs LLC · [lorchlabs.com](https://lorchlabs.com) · [admin@lorchlabs.com](mailto:admin@lorchlabs.com)</sub>
