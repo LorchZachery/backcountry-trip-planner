@@ -45,6 +45,12 @@ class TripPlan(unittest.TestCase):
     def test_party_given_as_names(self):
         self.assertIn("| Alice | - |", trip_plan.to_markdown({"party": ["Alice", "Bob"]}))
 
+    def test_party_with_blank_names_is_missing(self):
+        for party in ([{"name": "", "phone": "555-0100"}], [{"name": None}], ["  "]):
+            plan = dict(self.plan, party=party)
+            self.assertIn("party", trip_plan.missing(plan))
+            self.assertIn("| MISSING |", trip_plan.to_markdown(plan))
+
     def test_cli_writes_files(self):
         with tempfile.TemporaryDirectory() as d:
             md, html = os.path.join(d, "p.md"), os.path.join(d, "p.html")
