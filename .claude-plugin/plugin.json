@@ -1,6 +1,6 @@
 {
   "name": "backcountry-trip-planner",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Plan a hike, backpacking trip, trail run, snowshoe or ski tour from a GPX/KML/GeoJSON route or a described trail: hiking time calculator (Naismith, Tobler, Munter), GPX elevation gain, sunrise/sunset and turnaround time, NWS weather, avalanche forecast, permits and closures to check, gear checklist, and a printable trip plan to leave with an emergency contact.",
   "author": {
     "name": "Lorch Labs LLC",

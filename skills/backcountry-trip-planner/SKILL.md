@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library for the scripts. Network access is optional (api.weather.gov, api.avalanche.org); without it, browse the official sources.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Backcountry Trip Planner
