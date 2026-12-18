@@ -6,6 +6,14 @@ An open-source **AI agent skill** that plans hikes, backpacking trips, trail run
 
 Works with **Claude Code, Claude.ai, ChatGPT, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI** and any agent that supports the open [Agent Skills](https://agentskills.io) format. The scripts are plain Python 3 with no dependencies.
 
+**Quick install** for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other agents:
+
+```bash
+npx skills add LorchZachery/backcountry-trip-planner
+```
+
+The Claude Code plugin, Claude.ai and ChatGPT steps are under [Install](#install).
+
 ## Questions it answers
 
 - **How long does it take to hike** this trail? How long will it take to hike 10 miles with 3,000 ft of gain? (hiking time calculator and hike time estimate using Naismith's rule, Tobler's hiking function and the Munter method)
@@ -61,20 +69,20 @@ Then `sun_times.py --lat 46.0 --lon -121.5 --tz America/Los_Angeles --date 2026-
 
 ## Install
 
-### Claude Code
-
-```text
-/plugin marketplace add LorchZachery/backcountry-trip-planner
-/plugin install backcountry-trip-planner@backcountry-trip-planner
-```
-
-### Codex, Cursor, GitHub Copilot, Gemini CLI and other agents
+### Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other agents
 
 ```bash
 npx skills add LorchZachery/backcountry-trip-planner
 ```
 
 This uses the open-source [`skills`](https://github.com/vercel-labs/skills) installer (needs Node.js) and asks which agents to install for.
+
+### Claude Code plugin
+
+```text
+/plugin marketplace add LorchZachery/backcountry-trip-planner
+/plugin install backcountry-trip-planner@backcountry-trip-planner
+```
 
 ### Claude.ai and the Claude desktop app
 
