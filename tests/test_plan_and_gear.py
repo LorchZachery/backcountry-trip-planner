@@ -70,9 +70,25 @@ class GearList(unittest.TestCase):
         self.assertEqual(len(t["warnings"]), 1)  # the non-numeric row
 
     def test_csv_without_a_weight_column_is_flagged(self):
-        t = gear_list.totals(csv.DictReader(io.StringIO("Item,Category,Weight (g),Qty\nTent,Shelter,1100,1\n")))
+        t = gear_list.totals(csv.DictReader(io.StringIO("Item,Category,Heft,Qty\nTent,Shelter,1100,1\n")))
         self.assertEqual(t["base_g"], 0)
         self.assertIn("No 'weight' column", t["warnings"][0])
+
+    def test_weight_header_with_a_unit(self):
+        for head, cell in (("Weight (g)", "1100"), ("weight_oz", "38.8013"), ("Weight", "1,100 g"), ("Wt (lbs)", "2.425085"),
+                           ("Weight", "2 lb 6.8013 oz")):
+            t = gear_list.totals(csv.DictReader(io.StringIO('Item,%s\nTent,"%s"\n' % (head, cell))))
+            self.assertEqual([], t["warnings"], head)
+            self.assertAlmostEqual(1100, t["base_g"], delta=0.1, msg=head)
+
+    def test_excel_on_windows_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "g.csv")
+            with open(p, "wb") as f:
+                f.write("Item,Weight (g)\nCaf\u00e9 press,300\n".encode("cp1252"))
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(0, gear_list.main([p, "--json"]))
+            self.assertEqual(300, json.loads(out.getvalue())["base_g"])
 
     def test_cli(self):
         buf = io.StringIO()

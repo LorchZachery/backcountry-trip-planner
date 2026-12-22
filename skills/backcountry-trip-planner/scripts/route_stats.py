@@ -282,6 +282,8 @@ def analyze(points=None, waypoints=None, distance_km=None, gain_m=None, loss_m=N
     method = method or preset["method"]
     up_rate = up_rate or preset.get("up", 4)
     down_rate = down_rate or preset.get("down", 6)
+    if min(gain_m or 0, loss_m or 0, pack_kg or 0) < 0:
+        raise ValueError("--gain-m, --loss-m and --pack-kg can't be negative. Write a descent as --loss-m 300.")
     warnings, assumptions = [], []
     waypoints = waypoints or []
 
@@ -309,6 +311,8 @@ def analyze(points=None, waypoints=None, distance_km=None, gain_m=None, loss_m=N
     else:
         if distance_km is None:
             raise ValueError("Give a route file or --distance-km.")
+        if distance_km <= 0:
+            raise ValueError("--distance-km must be more than 0.")
         dist, raw, has_ele = [0.0, distance_km * 1000.0], [None, None], False
         assumptions.append("No route file: distance and gain come from the numbers given, not a track.")
 
@@ -433,10 +437,13 @@ def analyze(points=None, waypoints=None, distance_km=None, gain_m=None, loss_m=N
 # ---------------------------------------------------------------- formatting
 
 def parse_hhmm(s):
-    m = re.fullmatch(r"(\d{1,2}):(\d{2})", s.strip())
-    if not m or int(m.group(1)) > 23 or int(m.group(2)) > 59:
-        raise ValueError("Time must look like 06:30 (24-hour clock), got %r" % s)
-    return int(m.group(1)) * 60 + int(m.group(2))
+    m = re.fullmatch(r"(\d{1,2})(?::(\d{2}))?\s*(?:([ap])\.?m\.?)?", s.strip().lower())
+    h, mi = (int(m.group(1)), int(m.group(2) or 0)) if m else (99, 0)
+    if m and m.group(3):
+        h = h % 12 + (12 if m.group(3) == "p" else 0) if 1 <= h <= 12 else 99
+    if not m or not (m.group(2) or m.group(3)) or h > 23 or mi > 59:
+        raise ValueError("Time must look like 06:30, 6:30am or 18:30, got %r" % s)
+    return h * 60 + mi
 
 
 def clock(minutes):
@@ -548,4 +555,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252, which can't print emoji
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

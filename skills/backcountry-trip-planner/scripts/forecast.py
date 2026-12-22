@@ -158,13 +158,13 @@ def to_markdown(f):
     h = f.get("hourly")
     if h:
         out += ["", "## Hourly summary for %s" % h["date"], "",
-                "Temp %s-%s %s, wind up to %s mph, precip chance up to %d%%. Thunder hours: %s." % (
+                "Temp %s to %s %s, wind up to %s mph, precip chance up to %d%%. Thunder hours: %s." % (
                     h["temp_min"], h["temp_max"], h["unit"], h["wind_max_mph"], h["pop_max"],
                     ", ".join(h["thunder_hours"]) or ("none forecast before %s (later hours NOT checked)" % h["data_ends"]
                                                       if h.get("data_ends") else "none forecast")), "",
                 "| Time | Temp | Wind max | Precip | Thunder | Sky |", "|---|---|---|---|---|---|"]
         for b in h["blocks"]:
-            out.append("| %s-%s | %s-%s | %s mph | %d%% | %s | %s |" % (b["from"], b["to"], b["temp_min"], b["temp_max"],
+            out.append("| %s-%s | %s to %s | %s mph | %d%% | %s | %s |" % (b["from"], b["to"], b["temp_min"], b["temp_max"],
                                                                      b["wind_max_mph"], b["pop_max"], "YES" if b["thunder"] else "-", b["sky"]))
     out += ["", "Mountain weather changes fast and summits differ from the forecast grid: temperature drops roughly "
             "6.5 C per 1000 m (3.5 F per 1000 ft) of extra height, and ridges are windier. Read the official forecast "
@@ -196,4 +196,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252, which can't print emoji
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())
