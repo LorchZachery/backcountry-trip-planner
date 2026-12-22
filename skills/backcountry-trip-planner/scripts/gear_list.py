@@ -3,7 +3,7 @@
 
 Columns (case-insensitive; LighterPack's export already has them):
   Item Name, Category, qty, weight, unit, worn, consumable
-unit: g, kg, oz, lb (or gram/kilogram/ounce/pound). worn/consumable: any
+unit: g, kg, oz, lb (or gram/kilogram/ounce/pound). A "Weight (oz)" header or "14 oz" in the cell works too. worn/consumable: any
 non-empty value other than no/false/0 counts as yes.
 
 Base weight = everything carried that is not worn and not consumable.
@@ -14,7 +14,9 @@ Example:
 """
 import argparse
 import csv
+import io
 import json
+import re
 import sys
 
 GRAMS = {"g": 1.0, "gram": 1.0, "grams": 1.0, "kg": 1000.0, "kilogram": 1000.0, "kilograms": 1000.0,
@@ -26,10 +28,33 @@ def _yes(v):
     return (v or "").strip().lower() not in ("", "no", "false", "0", "n")
 
 
+def _weight(v):
+    """'1,020 g' -> (1020.0, 'g'); '14.5' -> (14.5, ''); '2 lb 3 oz' -> (992.2, 'g'). Raises ValueError."""
+    parts = re.findall(r"([\d.,]+)\s*([a-z]*)\.?", v.lower()) if v else []
+    if not v:
+        return 0.0, ""
+    if not parts or re.sub(r"([\d.,]+)\s*([a-z]*)\.?", "", v.lower()).strip():
+        raise ValueError(v)
+    nums = []
+    for n, u in parts:
+        n = re.sub(r",(?=\d{3}(\D|$))", "", n).replace(",", ".")  # 1,020 = thousands; 14,5 = decimal comma
+        nums.append((float(n), u))
+    if len(nums) == 1:
+        return nums[0]
+    if any(u not in GRAMS for _, u in nums):
+        raise ValueError(v)
+    return sum(n * GRAMS[u] for n, u in nums), "g"
+
+
 def totals(rows):
     out = {"base_g": 0.0, "consumable_g": 0.0, "worn_g": 0.0, "categories": {}, "warnings": []}
     for n, row in enumerate(rows, start=2):
-        r = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
+        r = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items() if not isinstance(v, list)}
+        for k in list(r):  # "Weight (oz)", "Weight_g", "weight in grams"
+            m = re.fullmatch(r"(?:item |unit )?(?:weight|wt)\.?[\s_]*(?:in )?\(?([a-z]+)\)?", k)
+            if m and m.group(1) in GRAMS and "weight" not in r:
+                r["weight"] = r[k]
+                r["unit"] = r.get("unit") or m.group(1)
         if "weight" not in r:
             out["warnings"].append("No 'weight' column, so nothing was added up (columns found: %s). Use the columns "
                                    "Item Name, weight, unit (LighterPack export style)." % ", ".join(r))
@@ -37,11 +62,11 @@ def totals(rows):
         name = r.get("item name") or r.get("name") or r.get("item") or "line %d" % n
         try:
             qty = float(r.get("qty") or r.get("quantity") or 1)
-            weight = float(r.get("weight") or 0)
+            weight, own_unit = _weight(r.get("weight"))
         except ValueError:
             out["warnings"].append("Skipped %s: weight or qty is not a number." % name)
             continue
-        unit = (r.get("unit") or "g").lower()
+        unit = own_unit or (r.get("unit") or "g").lower().rstrip(".")
         if unit not in GRAMS:
             out["warnings"].append("Skipped %s: unknown unit %r." % (name, unit))
             continue
@@ -79,8 +104,13 @@ def main(argv=None):
     p.add_argument("--json", action="store_true")
     a = p.parse_args(argv)
     try:
-        with open(a.csv, newline="", encoding="utf-8-sig") as fh:
-            t = totals(csv.DictReader(fh))
+        with open(a.csv, "rb") as fh:
+            raw = fh.read()
+        try:
+            text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+        except UnicodeDecodeError:  # saved by Excel on Windows
+            text = raw.decode("cp1252", "replace")
+        t = totals(csv.DictReader(io.StringIO(text, newline="")))
     except (OSError, csv.Error) as exc:
         print("gear_list: %s" % exc, file=sys.stderr)
         return 1
@@ -89,4 +119,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252, which can't print emoji
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

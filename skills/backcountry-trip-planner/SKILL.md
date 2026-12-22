@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library for the scripts. Network access is optional (api.weather.gov, api.avalanche.org); without it, browse the official sources.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Backcountry Trip Planner
@@ -27,7 +27,7 @@ This skill supports planning. It is not a substitute for training, experience, c
 
 ## Running the scripts
 
-Scripts live in `scripts/` next to this file and need only Python 3 (standard library). Paths in this file are relative to this skill's folder (the folder containing this SKILL.md): run from there, or use the full path, for example `python3 scripts/route_stats.py route.gpx`. Every script has `--help` and prints markdown by default; all except `trip_plan.py` print JSON with `--json`.
+Scripts live in `scripts/` next to this file and need only Python 3 (standard library). Paths in this file are relative to this skill's folder (the folder containing this SKILL.md): run from there, or use the full path, for example `python3 scripts/route_stats.py route.gpx`. Every script has `--help` and prints markdown by default; all except `trip_plan.py` print JSON with `--json`. On Windows, use `py` (or `python`) if `python3` isn't found.
 
 - Network scripts (`forecast.py`, `avalanche.py`) exit with code 2 and a message when offline, outside the US, or outside any forecast zone. Then browse the official source yourself and say the script did not run.
 - No code tool available? Do the math by hand with `references/time-estimation.md` and say so.

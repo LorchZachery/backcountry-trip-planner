@@ -95,10 +95,13 @@ def parse_tz(name, offset):
 
 
 def parse_hhmm(s):
-    m = re.fullmatch(r"(\d{1,2}):(\d{2})", s.strip())
-    if not m:
-        raise ValueError("Time must look like 06:30, got %r" % s)
-    return int(m.group(1)), int(m.group(2))
+    m = re.fullmatch(r"(\d{1,2})(?::(\d{2}))?\s*(?:([ap])\.?m\.?)?", s.strip().lower())
+    h, mi = (int(m.group(1)), int(m.group(2) or 0)) if m else (99, 0)
+    if m and m.group(3):
+        h = h % 12 + (12 if m.group(3) == "p" else 0) if 1 <= h <= 12 else 99
+    if not m or not (m.group(2) or m.group(3)) or h > 23 or mi > 59:
+        raise ValueError("Time must look like 06:30, 6:30am or 18:30, got %r" % s)
+    return h, mi
 
 
 def plan(lat, lon, date, tz, moving_hours=None, return_hours=None, buffer_min=60, start=None,
@@ -224,4 +227,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252, which can't print emoji
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())
